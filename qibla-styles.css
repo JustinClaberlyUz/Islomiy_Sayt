@@ -1,0 +1,406 @@
+/* Qibla Styles */
+.qibla-container {
+    min-height: 100vh;
+    padding: 2rem 0;
+    background: linear-gradient(135deg, #1a4d2e 0%, #2d5a3d 50%, #1a4d2e 100%);
+}
+
+.qibla-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.location-info {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.location-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.location-status i {
+    color: var(--secondary-color);
+}
+
+.coordinates {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.compass-container {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+.compass {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+}
+
+.compass-circle {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #f8f9fa 50%, #e9ecef 100%);
+    border: 3px solid var(--secondary-color);
+    box-shadow: 
+        0 0 20px rgba(212, 175, 55, 0.3),
+        inset 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.direction {
+    position: absolute;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.direction.north {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.direction.east {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.direction.south {
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.direction.west {
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.direction-marker {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-top: 0.2rem;
+}
+
+.compass-needle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 120px;
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease;
+    z-index: 3;
+}
+
+.needle-north {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 60px;
+    background: linear-gradient(to bottom, #dc3545 0%, #c82333 100%);
+    border-radius: 2px 2px 0 0;
+}
+
+.needle-south {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    height: 60px;
+    background: linear-gradient(to top, #6c757d 0%, #495057 100%);
+    border-radius: 0 0 2px 2px;
+}
+
+.qibla-indicator {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: transform 0.3s ease;
+    z-index: 4;
+}
+
+.qibla-arrow {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #b8860b 100%);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    border: 2px solid #fff;
+}
+
+.qibla-arrow i {
+    color: white;
+    font-size: 1.2rem;
+    transform: rotate(45deg);
+}
+
+.qibla-label {
+    text-align: center;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.2rem 0.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--secondary-color);
+}
+
+.qibla-indicator.aligned .qibla-arrow {
+    animation: pulse 1s infinite;
+    box-shadow: 0 0 20px var(--secondary-color);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.compass-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.qibla-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.qibla-angle, .distance-info {
+    text-align: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.qibla-angle h3, .distance-info h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.angle-display, .distance-display {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin: 1rem 0;
+    font-family: 'Courier New', monospace;
+}
+
+.qibla-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+}
+
+.qibla-controls .control-btn {
+    padding: 0.8rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary-color) 0%, #2d5a3d 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(26, 77, 46, 0.3);
+}
+
+.qibla-controls .control-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26, 77, 46, 0.4);
+}
+
+.qibla-controls .control-btn i {
+    margin-right: 0.5rem;
+}
+
+.accuracy-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding: 1rem;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.accuracy-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+}
+
+.accuracy-item i {
+    color: var(--secondary-color);
+}
+
+.qibla-guide {
+    margin-top: 3rem;
+}
+
+.qibla-guide h2 {
+    text-align: center;
+    color: white;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+/* Mobile responsive for qibla */
+@media (max-width: 768px) {
+    .qibla-card {
+        padding: 1.5rem;
+        margin: 1rem 0;
+    }
+    
+    .compass {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .qibla-info {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .qibla-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .qibla-controls .control-btn {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .accuracy-info {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .angle-display, .distance-display {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .compass {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .qibla-arrow {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .qibla-arrow i {
+        font-size: 1rem;
+    }
+    
+    .direction {
+        font-size: 0.7rem;
+    }
+    
+    .direction-marker {
+        font-size: 1rem;
+    }
+}
+
+/* Enhanced compass animations */
+.compass-needle {
+    will-change: transform !important;
+    transition: transform 0.1s ease-out !important;
+}
+
+.qibla-indicator {
+    will-change: transform !important;
+    transition: transform 0.1s ease-out !important;
+}
+
+/* Smooth rotation for better performance */
+.compass-circle {
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+/* Enhanced pulse animation for aligned qibla */
+.qibla-indicator.aligned .qibla-arrow {
+    animation: qiblaPulse 1s ease-in-out infinite;
+    box-shadow: 0 0 30px var(--secondary-color);
+    transform: scale(1.1);
+}
+
+@keyframes qiblaPulse {
+    0% { 
+        box-shadow: 0 0 20px var(--secondary-color);
+        transform: scale(1.1);
+    }
+    50% { 
+        box-shadow: 0 0 40px var(--secondary-color);
+        transform: scale(1.15);
+    }
+    100% { 
+        box-shadow: 0 0 20px var(--secondary-color);
+        transform: scale(1.1);
+    }
+}
+
+/* Loading animation for compass */
+.compass-loading {
+    animation: compassSpin 2s linear infinite;
+}
+
+@keyframes compassSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

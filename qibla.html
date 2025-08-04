@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8"<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qibla yo'nalishi - Islomiy Sayt</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="qibla-styles.css">
+    <link rel="stylesheet" href="compass-animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-mosque"></i>
+                    <span>Islomiy Portal</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Bosh sahifa</a></li>
+                    <li><a href="tasbeh.html" class="nav-link">Tasbeh</a></li>
+                    <li><a href="duolar.html" class="nav-link">Duolar</a></li>
+                    <li><a href="payg'ambarlar.html" class="nav-link">Payg'ambarlar tarixi</a></li>
+                    <li><a href="oyatlar.html" class="nav-link">Qu'rondan oyatlar</a></li>
+                    <li><a href="qibla.html" class="nav-link active">Qibla</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="qibla-container">
+        <div class="container">
+            <div class="content-header">
+                <h1>Qibla yo'nalishi</h1>
+                <p>Makkai Mukarramadagi Kaba'ga yo'nalish</p>
+            </div>
+
+            <div class="qibla-card">
+                <div class="location-info" id="locationInfo">
+                    <div class="location-status">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="locationText">Joylashuvni aniqlash...</span>
+                    </div>
+                    <div class="coordinates" id="coordinates">
+                        <span id="latitude">--°</span> | <span id="longitude">--°</span>
+                    </div>
+                </div>
+
+                <div class="compass-container">
+                    <div class="compass" id="compass">
+                        <div class="compass-circle">
+                            <!-- Compass directions -->
+                            <div class="direction north">
+                                <span>Shimol</span>
+                                <div class="direction-marker">N</div>
+                            </div>
+                            <div class="direction east">
+                                <span>Sharq</span>
+                                <div class="direction-marker">E</div>
+                            </div>
+                            <div class="direction south">
+                                <span>Janub</span>
+                                <div class="direction-marker">S</div>
+                            </div>
+                            <div class="direction west">
+                                <span>G'arb</span>
+                                <div class="direction-marker">W</div>
+                            </div>
+                            
+                            <!-- Compass needle -->
+                            <div class="compass-needle" id="compassNeedle">
+                                <div class="needle-north"></div>
+                                <div class="needle-south"></div>
+                            </div>
+                            
+                            <!-- Qibla indicator -->
+                            <div class="qibla-indicator" id="qiblaIndicator">
+                                <div class="qibla-arrow">
+                                    <i class="fas fa-kaaba"></i>
+                                </div>
+                                <div class="qibla-label">Qibla</div>
+                            </div>
+                            
+                            <!-- Center dot -->
+                            <div class="compass-center"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qibla-info">
+                    <div class="qibla-angle">
+                        <h3>Qibla burchagi</h3>
+                        <div class="angle-display">
+                            <span id="qiblaAngle">--°</span>
+                        </div>
+                        <p>Shimoldan soat yo'nalishida</p>
+                    </div>
+                    
+                    <div class="distance-info">
+                        <h3>Kaba'gacha masofa</h3>
+                        <div class="distance-display">
+                            <span id="distanceToKaaba">-- km</span>
+                        </div>
+                        <p>To'g'ri chiziq bo'yicha</p>
+                    </div>
+                </div>
+
+                <div class="qibla-controls">
+                    <button class="control-btn" onclick="requestLocation()">
+                        <i class="fas fa-location-arrow"></i> Joylashuvni yangilash
+                    </button>
+                    <button class="control-btn" onclick="calibrateCompass()">
+                        <i class="fas fa-compass"></i> Kompasni sozlash
+                    </button>
+                    <button class="control-btn" onclick="toggleFullscreen()">
+                        <i class="fas fa-expand"></i> Katta ekran
+                    </button>
+                </div>
+
+                <div class="accuracy-info" id="accuracyInfo">
+                    <div class="accuracy-item">
+                        <i class="fas fa-satellite"></i>
+                        <span>GPS aniqlik: <span id="gpsAccuracy">--m</span></span>
+                    </div>
+                    <div class="accuracy-item">
+                        <i class="fas fa-compass"></i>
+                        <span>Kompas holati: <span id="compassStatus">Tekshirilmoqda...</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qibla-guide">
+                <h2>Qibla haqida ma'lumot</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><i class="fas fa-kaaba"></i> Qibla nima?</h3>
+                        <p>Qibla - bu namoz o'qish, duo qilish va boshqa ibodatlar uchun musulmonlar yuzlanishi kerak bo'lgan yo'nalish. Bu yo'nalish Makkai Mukarramadagi Kaba'ga qaratilgan.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><i class="fas fa-compass"></i> Kompasdan foydalanish</h3>
+                        <p>Kompasni to'g'ri ishlatish uchun telefoningizni tekis ushlab turing va atrofdagi magnit maydonlardan uzoqlashing (metall buyumlar, elektronika).</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><i class="fas fa-map-marker-alt"></i> Joylashuvni aniqlash</h3>
+                        <p>Aniq qibla yo'nalishini aniqlash uchun GPS orqali joylashuvingizni aniqlashga ruxsat bering. Bu ma'lumot faqat qibla hisoblash uchun ishlatiladi.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><i class="fas fa-mobile-alt"></i> Telefon pozitsiyasi</h3>
+                        <p>Eng aniq natija olish uchun telefoningizni gorizontal holatda ushlab turing va sekin harakat qiling.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-mosque"></i>
+                        <span>Islomiy Sayt</span>
+                    </div>
+                    <p>Islomiy ma'lumotlar va bilim olish uchun maxsus yaratilgan Sayt</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Bo'limlar</h4>
+                    <ul>
+                        <li><a href="tasbeh.html">Tasbeh</a></li>
+                        <li><a href="duolar.html">Duolar</a></li>
+                        <li><a href="payg'ambarlar.html">Payg'ambarlar tarixi</a></li>
+                        <li><a href="oyatlar.html">Qu'rondan oyatlar</a></li>
+                        <li><a href="qibla.html">Qibla</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Aloqa</h4>
+                    <p>Savollar va takliflar uchun</p>
+                    <div class="social-links">
+                        <a href="https://t.me/PayshanbaNews"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Islomiy Sayt. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Qibla calculation variables
+        let userLatitude = null;
+        let userLongitude = null;
+        let qiblaAngle = 0;
+        let currentHeading = 0;
+        let watchId = null;
+        let smoothedHeading = 0;
+        let lastUpdate = 0;
+        
+        // Kaaba coordinates
+        const KAABA_LAT = 21.4225;
+        const KAABA_LNG = 39.8262;
+        
+        // Initialize qibla finder
+        document.addEventListener('DOMContentLoaded', function() {
+            requestLocation();
+            initializeCompass();
+        });
+        
+        // Request user location
+        function requestLocation() {
+            if (!navigator.geolocation) {
+                showError('Geolokatsiya qo\'llab-quvvatlanmaydi');
+                return;
+            }
+            
+            updateLocationText('Joylashuv aniqlanmoqda...');
+            
+            const options = {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 30000
+            };
+            
+            navigator.geolocation.getCurrentPosition(
+                onLocationSuccess,
+                onLocationError,
+                options
+            );
+        }
+        
+        // Location success callback
+        function onLocationSuccess(position) {
+            userLatitude = position.coords.latitude;
+            userLongitude = position.coords.longitude;
+            
+            updateLocationDisplay();
+            calculateQibla();
+            updateAccuracyInfo(position.coords.accuracy);
+            
+            // Start watching position for better accuracy
+            if (watchId) {
+                navigator.geolocation.clearWatch(watchId);
+            }
+            
+            watchId = navigator.geolocation.watchPosition(
+                onLocationUpdate,
+                onLocationError,
+                { enableHighAccuracy: true, maximumAge: 30000, timeout: 10000 }
+            );
+        }
+        
+        // Location update callback
+        function onLocationUpdate(position) {
+            userLatitude = position.coords.latitude;
+            userLongitude = position.coords.longitude;
+            
+            updateLocationDisplay();
+            calculateQibla();
+            updateAccuracyInfo(position.coords.accuracy);
+        }
+        
+        // Location error callback
+        function onLocationError(error) {
+            let message = 'Joylashuvni aniqlab bo\'lmadi';
+            
+            switch(error.code) {
+                case error.PERMISSION_DENIED:
+                    message = 'Joylashuv ruxsati berilmagan';
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    message = 'Joylashuv ma\'lumoti mavjud emas';
+                    break;
+                case error.TIMEOUT:
+                    message = 'Joylashuv aniqlash vaqti tugadi';
+                    break;
+            }
+            
+            showError(message);
+        }
+        
+        // Calculate qibla direction
+        function calculateQibla() {
+            if (!userLatitude || !userLongitude) return;
+            
+            const lat1 = toRadians(userLatitude);
+            const lng1 = toRadians(userLongitude);
+            const lat2 = toRadians(KAABA_LAT);
+            const lng2 = toRadians(KAABA_LNG);
+            
+            const dLng = lng2 - lng1;
+            
+            const y = Math.sin(dLng) * Math.cos(lat2);
+            const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+            
+            qiblaAngle = toDegrees(Math.atan2(y, x));
+            qiblaAngle = (qiblaAngle + 360) % 360;
+            
+            updateQiblaDisplay();
+            calculateDistance();
+        }
+        
+        // Calculate distance to Kaaba
+        function calculateDistance() {
+            if (!userLatitude || !userLongitude) return;
+            
+            const R = 6371; // Earth's radius in km
+            const lat1 = toRadians(userLatitude);
+            const lng1 = toRadians(userLongitude);
+            const lat2 = toRadians(KAABA_LAT);
+            const lng2 = toRadians(KAABA_LNG);
+            
+            const dLat = lat2 - lat1;
+            const dLng = lng2 - lng1;
+            
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                     Math.cos(lat1) * Math.cos(lat2) *
+                     Math.sin(dLng/2) * Math.sin(dLng/2);
+            
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            const distance = R * c;
+            
+            document.getElementById('distanceToKaaba').textContent = Math.round(distance).toLocaleString() + ' km';
+        }
+        
+        // Initialize compass with enhanced sensitivity
+        function initializeCompass() {
+            if ('DeviceOrientationEvent' in window) {
+                // Request permission for iOS 13+
+                if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+                    DeviceOrientationEvent.requestPermission()
+                        .then(response => {
+                            if (response === 'granted') {
+                                startCompass();
+                            } else {
+                                updateCompassStatus('Kompas ruxsati berilmagan');
+                            }
+                        })
+                        .catch(err => {
+                            updateCompassStatus('Kompas xatoligi');
+                            console.error(err);
+                        });
+                } else {
+                    startCompass();
+                }
+            } else {
+                updateCompassStatus('Kompas qo\'llab-quvvatlanmaydi');
+            }
+        }
+        
+        // Start compass listening with multiple event types
+        function startCompass() {
+            // Try absolute orientation first (more accurate)
+            if (window.DeviceOrientationEvent) {
+                window.addEventListener('deviceorientationabsolute', onDeviceOrientationAbsolute, true);
+                window.addEventListener('deviceorientation', onDeviceOrientation, true);
+                updateCompassStatus('Kompas faol');
+                
+                // Start animation loop for smooth updates
+                requestAnimationFrame(updateCompassAnimation);
+            }
+        }
+        
+        // Device orientation absolute callback (more accurate)
+        function onDeviceOrientationAbsolute(event) {
+            if (event.alpha !== null) {
+                currentHeading = event.alpha;
+                updateCompassStatus('Kompas ishlayapti (aniq)');
+            }
+        }
+        
+        // Device orientation callback (fallback)
+        function onDeviceOrientation(event) {
+            if (event.alpha !== null) {
+                let newHeading = event.alpha;
+                
+                // Apply smoothing to reduce jitter
+                if (currentHeading !== 0) {
+                    let diff = newHeading - currentHeading;
+                    
+                    // Handle 360-degree wrap around
+                    if (diff > 180) diff -= 360;
+                    if (diff < -180) diff += 360;
+                    
+                    // Smooth the transition
+                    currentHeading += diff * 0.15; // Smoothing factor
+                } else {
+                    currentHeading = newHeading;
+                }
+                
+                // Normalize to 0-360
+                currentHeading = (currentHeading + 360) % 360;
+                
+                updateCompassStatus('Kompas ishlayapti');
+            }
+        }
+        
+        // Smooth compass animation
+        function updateCompassAnimation() {
+            const now = Date.now();
+            if (now - lastUpdate > 16) { // ~60fps
+                // Smooth interpolation
+                let diff = currentHeading - smoothedHeading;
+                if (diff > 180) diff -= 360;
+                if (diff < -180) diff += 360;
+                
+                smoothedHeading += diff * 0.1;
+                smoothedHeading = (smoothedHeading + 360) % 360;
+                
+                updateCompass();
+                lastUpdate = now;
+            }
+            
+            requestAnimationFrame(updateCompassAnimation);
+        }
+        
+        // Update compass display with smooth animation
+        function updateCompass() {
+            const compassNeedle = document.getElementById('compassNeedle');
+            const qiblaIndicator = document.getElementById('qiblaIndicator');
+            
+            if (compassNeedle) {
+                compassNeedle.style.transform = `rotate(${-smoothedHeading}deg)`;
+                compassNeedle.style.transition = 'transform 0.1s ease-out';
+            }
+            
+            if (qiblaIndicator && qiblaAngle !== null) {
+                const qiblaRotation = qiblaAngle - smoothedHeading;
+                qiblaIndicator.style.transform = `rotate(${qiblaRotation}deg)`;
+                qiblaIndicator.style.transition = 'transform 0.1s ease-out';
+                
+                // Check if qibla is aligned (within 5 degrees)
+                let alignment = Math.abs(qiblaRotation % 360);
+                if (alignment > 180) alignment = 360 - alignment;
+                
+                const isAligned = alignment < 5;
+                
+                if (isAligned) {
+                    qiblaIndicator.classList.add('aligned');
+                    if (navigator.vibrate) {
+                        navigator.vibrate(50);
+                    }
+                } else {
+                    qiblaIndicator.classList.remove('aligned');
+                }
+            }
+        }
+        
+        // Update location display
+        function updateLocationDisplay() {
+            if (userLatitude && userLongitude) {
+                updateLocationText('Joylashuv aniqlandi');
+                document.getElementById('latitude').textContent = userLatitude.toFixed(4) + '°';
+                document.getElementById('longitude').textContent = userLongitude.toFixed(4) + '°';
+            }
+        }
+        
+        // Update qibla display
+        function updateQiblaDisplay() {
+            document.getElementById('qiblaAngle').textContent = Math.round(qiblaAngle) + '°';
+        }
+        
+        // Update location text
+        function updateLocationText(text) {
+            document.getElementById('locationText').textContent = text;
+        }
+        
+        // Update accuracy info
+        function updateAccuracyInfo(accuracy) {
+            document.getElementById('gpsAccuracy').textContent = Math.round(accuracy) + 'm';
+        }
+        
+        // Update compass status
+        function updateCompassStatus(status) {
+            document.getElementById('compassStatus').textContent = status;
+        }
+        
+        // Show error message
+        function showError(message) {
+            updateLocationText(message);
+            if (typeof showNotification === 'function') {
+                showNotification(message);
+            }
+        }
+        
+        // Calibrate compass
+        function calibrateCompass() {
+            if (typeof showNotification === 'function') {
+                showNotification('Telefoningizni 8-shakl bo\'ylab harakatlantiring');
+            }
+            
+            // Reset smoothing
+            smoothedHeading = currentHeading;
+            
+            // Request permission for device orientation (iOS 13+)
+            if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+                DeviceOrientationEvent.requestPermission()
+                    .then(response => {
+                        if (response === 'granted') {
+                            startCompass();
+                        }
+                    })
+                    .catch(console.error);
+            }
+        }
+        
+        // Toggle fullscreen
+        function toggleFullscreen() {
+            const compass = document.getElementById('compass');
+            
+            if (!document.fullscreenElement) {
+                compass.requestFullscreen().catch(err => {
+                    console.log('Fullscreen error:', err);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+        
+        // Utility functions
+        function toRadians(degrees) {
+            return degrees * (Math.PI / 180);
+        }
+        
+        function toDegrees(radians) {
+            return radians * (180 / Math.PI);
+        }
+        
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            if (watchId) {
+                navigator.geolocation.clearWatch(watchId);
+            }
+        });
+        
+        // Handle page visibility changes
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                // Page is hidden, reduce updates
+            } else {
+                // Page is visible, resume normal updates
+                if (!watchId && userLatitude && userLongitude) {
+                    requestLocation();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

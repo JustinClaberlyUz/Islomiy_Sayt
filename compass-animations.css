@@ -1,0 +1,48 @@
+/* Enhanced compass animations */
+.compass-needle {
+    will-change: transform !important;
+    transition: transform 0.1s ease-out !important;
+}
+
+.qibla-indicator {
+    will-change: transform !important;
+    transition: transform 0.1s ease-out !important;
+}
+
+/* Smooth rotation for better performance */
+.compass-circle {
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+/* Enhanced pulse animation for aligned qibla */
+.qibla-indicator.aligned .qibla-arrow {
+    animation: qiblaPulse 1s ease-in-out infinite;
+    box-shadow: 0 0 30px var(--secondary-color);
+    transform: scale(1.1);
+}
+
+@keyframes qiblaPulse {
+    0% { 
+        box-shadow: 0 0 20px var(--secondary-color);
+        transform: scale(1.1);
+    }
+    50% { 
+        box-shadow: 0 0 40px var(--secondary-color);
+        transform: scale(1.15);
+    }
+    100% { 
+        box-shadow: 0 0 20px var(--secondary-color);
+        transform: scale(1.1);
+    }
+}
+
+/* Loading animation for compass */
+.compass-loading {
+    animation: compassSpin 2s linear infinite;
+}
+
+@keyframes compassSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
